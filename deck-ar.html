@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>Authic — عرض تقديمي للحانات الآيرلندية</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Cairo',sans-serif;background:#111;overflow:hidden;width:100vw;height:100vh;direction:rtl}
+
+/* ── Slide shell ── */
+.slide{display:none;width:100%;height:100vh;overflow:hidden;position:relative;direction:rtl}
+.slide.active{display:flex;flex-direction:column}
+
+/* ── Backgrounds ── */
+.bg-dark{background:#0A2218;color:#fff}
+.bg-light{background:#F4F6F4;color:#111}
+.bg-white{background:#fff;color:#111}
+
+/* ── Inner wrapper ── */
+.inner{flex:1;display:flex;flex-direction:column;justify-content:center;padding:4vh 6vw}
+.inner.full{justify-content:flex-start;padding-top:5vh}
+
+/* ── Typography ── */
+.headline{font-size:4.2vw;font-weight:800;line-height:1.3;letter-spacing:0}
+.headline-lg{font-size:5vw;font-weight:800;line-height:1.3}
+.headline-xl{font-size:5vw;font-weight:800;line-height:1.3;text-align:center}
+.headline-sm{font-size:2.8vw;font-weight:800;line-height:1.3}
+.subline{font-size:1.2vw;color:#666;margin-top:.8vw;line-height:1.8}
+.subline-white{font-size:1.2vw;color:rgba(255,255,255,.7);margin-top:.8vw;line-height:1.8}
+
+/* ── Tag pill ── */
+.tag{display:inline-block;background:#22C55E;color:#fff;font-size:.85vw;font-weight:700;padding:.35vw .9vw;border-radius:100px;margin-bottom:1.5vw;letter-spacing:0}
+
+/* ── Lists ── */
+.arrow-list{list-style:none;display:flex;flex-direction:column;gap:.8vw}
+.arrow-list li{display:flex;align-items:flex-start;gap:.6vw;font-size:1.1vw;line-height:1.8}
+.arrow-list li::before{content:'←';color:#22C55E;font-weight:700;flex-shrink:0;margin-top:.05em}
+.check-list{list-style:none;display:flex;flex-direction:column;gap:.9vw}
+.check-list li{display:flex;align-items:center;gap:.7vw;font-size:1.15vw;font-weight:600}
+.check-list li::before{content:'✓';color:#22C55E;font-weight:800;flex-shrink:0;background:rgba(34,197,94,.15);border-radius:50%;width:1.6vw;height:1.6vw;display:flex;align-items:center;justify-content:center;font-size:.85vw;min-width:1.6vw}
+
+/* ── Cards ── */
+.card{background:#fff;border-radius:14px;padding:1.6vw 2vw;box-shadow:0 2px 16px rgba(0,0,0,.07)}
+.card-dark{background:#0A2218;border-radius:14px;padding:1.6vw 2vw;color:#fff;border:1px solid rgba(255,255,255,.1)}
+.card-outline{background:#fff;border-radius:14px;padding:1.6vw 2vw;border:1px solid #e5e7e5}
+
+/* ── Grids ── */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:3vw;align-items:center;height:100%}
+.two-col-wide{display:grid;grid-template-columns:1.1fr .9fr;gap:4vw;align-items:center;height:100%}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:1.4vw}
+.grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1.4vw}
+.grid-4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:1.2vw}
+.grid-2x3{display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:1fr 1fr;gap:1.4vw}
+
+/* ── Stat blocks ── */
+.stat-num{font-size:4.5vw;font-weight:800;color:#22C55E;line-height:1}
+.stat-label{font-size:1vw;font-weight:700;color:#111;margin-top:.4vw}
+.stat-desc{font-size:.85vw;color:#666;margin-top:.3vw;line-height:1.7}
+
+/* ── KPI card ── */
+.kpi-card{background:#fff;border-radius:14px;padding:1.8vw;box-shadow:0 2px 12px rgba(0,0,0,.06);display:flex;flex-direction:column;gap:.8vw}
+.kpi-icon{width:2.5vw;height:2.5vw;background:#f0faf4;border-radius:10px;display:flex;align-items:center;justify-content:center}
+.kpi-icon svg{width:1.4vw;height:1.4vw;stroke:#22C55E;stroke-width:2;fill:none}
+.kpi-label{font-size:1vw;font-weight:600;color:#333}
+
+/* ── Tier cards ── */
+.tier-card{border-radius:12px;padding:1.2vw 2vw;font-size:1vw;font-weight:700;color:#fff;display:flex;justify-content:space-between;align-items:center}
+.tier-bronze{background:linear-gradient(135deg,#8B4513,#CD853F)}
+.tier-silver{background:linear-gradient(135deg,#708090,#A9A9A9)}
+.tier-gold{background:linear-gradient(135deg,#B8860B,#DAA520)}
+.tier-platinum{background:linear-gradient(135deg,#2C3E50,#4A5568)}
+
+/* ── Pricing card ── */
+.price-card{background:#fff;border-radius:14px;padding:1.8vw;border:1px solid #e5e7e5;display:flex;flex-direction:column;gap:1vw}
+.price-card.featured{background:#0A2218;color:#fff;border:2px solid #22C55E}
+.price-card.featured .price-feature{color:rgba(255,255,255,.8)}
+.price-tag{font-size:2.2vw;font-weight:800;color:#111;line-height:1}
+.price-tag span{font-size:.9vw;font-weight:500;color:#666}
+.price-name{font-size:.9vw;font-weight:700;text-transform:uppercase;letter-spacing:.03em;color:#22C55E}
+.price-feature{font-size:.85vw;color:#555;display:flex;align-items:center;gap:.4vw}
+.price-feature::before{content:'✓';color:#22C55E;font-weight:800;flex-shrink:0}
+.price-btn{background:#22C55E;color:#fff;border:none;padding:.7vw 1.5vw;border-radius:8px;font-size:.9vw;font-weight:700;cursor:pointer;margin-top:auto}
+
+/* ── Image placeholder ── */
+.img-placeholder{background:linear-gradient(135deg,#1a3a1a 0%,#2d5a2d 60%,#1a3a1a 100%);border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.8vw;color:rgba(255,255,255,.5);font-size:.9vw;text-align:center;padding:2vw}
+
+/* ── Member card ── */
+.member-card{background:linear-gradient(135deg,#0A2218,#1a4a2a);border-radius:16px;padding:2vw;color:#fff;width:100%}
+
+/* ── Ecosystem ── */
+.eco-wrap{display:grid;grid-template-columns:1fr auto 1fr;gap:2vw;align-items:center;width:100%}
+.eco-col{display:flex;flex-direction:column;gap:1vw}
+.eco-col-label{font-size:.75vw;font-weight:800;color:#22C55E;letter-spacing:.05em;margin-bottom:.3vw}
+.eco-item{background:#fff;border-radius:10px;padding:.9vw 1.4vw;font-size:.95vw;color:#333;box-shadow:0 1px 6px rgba(0,0,0,.06)}
+.eco-hub{background:#0A2218;border-radius:18px;padding:2vw 2.5vw;color:#fff;text-align:center;border:1px solid rgba(255,255,255,.1);min-width:12vw}
+.eco-out-item{background:#fff;border-radius:10px;padding:.9vw 1.4vw;font-size:.95vw;display:flex;align-items:center;gap:.6vw;box-shadow:0 1px 6px rgba(0,0,0,.06)}
+.eco-dot{width:.6vw;height:.6vw;background:#22C55E;border-radius:50%;flex-shrink:0}
+
+/* ── Challenge block ── */
+.challenge-block{display:flex;flex-direction:column;gap:.5vw}
+.challenge-block h4{font-size:1vw;font-weight:700;color:#111}
+.challenge-block p{font-size:.85vw;color:#555;line-height:1.7}
+.social-icons{display:flex;gap:.5vw;margin-top:.3vw}
+.social-icon{width:1.8vw;height:1.8vw;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:.75vw;font-weight:700;color:#fff}
+.si-ig{background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888)}
+.si-tt{background:#000}
+.si-fb{background:#1877F2}
+
+/* ── Testimonial ── */
+.testi-card{background:#fff;border-radius:14px;padding:1.5vw;box-shadow:0 2px 12px rgba(0,0,0,.06);display:flex;flex-direction:column;gap:.8vw}
+.testi-text{font-size:.85vw;color:#444;line-height:1.8;font-style:normal}
+.testi-name{font-size:.85vw;font-weight:700;color:#111}
+.testi-role{font-size:.75vw;color:#888}
+.stars{color:#22C55E;font-size:.85vw;letter-spacing:.1em}
+
+/* ── Case study ── */
+.case-card{border-radius:16px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,.1);display:flex;flex-direction:column}
+.case-body{background:#fff;padding:1.5vw;flex:1}
+.case-name{font-size:1.1vw;font-weight:800;color:#111;margin-bottom:.5vw}
+.case-desc{font-size:.8vw;color:#666;line-height:1.7;margin-bottom:1vw}
+.case-stat-num{font-size:1.4vw;font-weight:800;color:#22C55E}
+.case-stat-label{font-size:.75vw;color:#555}
+
+/* ── Nav ── */
+#nav{position:fixed;bottom:2.5vh;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:1vw;z-index:999;background:rgba(0,0,0,.6);padding:.8vh 1.5vw;border-radius:100px;backdrop-filter:blur(12px)}
+#nav button{background:none;border:1px solid rgba(255,255,255,.35);color:#fff;width:2.2vw;height:2.2vw;min-width:28px;min-height:28px;border-radius:50%;cursor:pointer;font-size:.9vw;display:flex;align-items:center;justify-content:center;transition:background .15s}
+#nav button:hover{background:rgba(255,255,255,.15)}
+#slide-counter{color:rgba(255,255,255,.8);font-size:.85vw;min-width:4vw;text-align:center;font-family:'Cairo',sans-serif}
+</style>
+</head>
+<body>
+
+<!-- ══════════ شريحة 1 — الغلاف ══════════ -->
+<div class="slide active bg-dark" id="slide-1">
+  <div class="inner two-col-wide" style="gap:4vw">
+    <div style="display:flex;flex-direction:column;justify-content:center;gap:1.5vw">
+      <div style="display:flex;align-items:center;gap:.5vw;margin-bottom:1vw">
+        <svg width="1.6vw" height="1.6vw" viewBox="0 0 24 24" fill="#22C55E"><polygon points="12,2 22,20 2,20"/></svg>
+        <span style="font-size:1.3vw;font-weight:700;color:#fff">Authic</span>
+      </div>
+      <div class="headline-lg" style="color:#fff">حوّل تفاعل عملائك<br>إلى إيرادات متكررة</div>
+      <div class="subline-white" style="font-size:1.15vw">منصة الولاء الخاصة بك لزيادة الزيارات<br>والإنفاق والاحتفاظ بالعملاء</div>
+      <div style="font-size:.9vw;color:rgba(255,255,255,.4);margin-top:2vw">www.authic.io</div>
+    </div>
+    <div style="display:flex;align-items:center;justify-content:center">
+      <img src="assets/1.png" style="max-height:65vh;max-width:100%;object-fit:contain;border-radius:16px;">
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ شريحة 2 — المشكلة ══════════ -->
+<div class="slide bg-light" id="slide-2">
+  <div class="inner two-col" style="height:100%">
+    <div>
+      <div class="headline" style="font-size:3.4vw">معظم الحانات لا تعاني<br>من مشكلة في الزوار —<br><strong>بل تعاني من مشكلة<br>في الزبائن الدائمين</strong></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:1vw">
+      <div class="card" style="display:flex;align-items:center;gap:1vw">
+        <div class="kpi-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg></div>
+        <span style="font-size:1vw;color:#333">لا توجد طريقة لتحديد هوية أفضل عملائك</span>
+      </div>
+      <div class="card" style="display:flex;align-items:center;gap:1vw">
+        <div class="kpi-icon"><svg viewBox="0 0 24 24"><path d="M17 1l4 4-4 4M3 11V9a4 4 0 014-4h14M7 23l-4-4 4-4M21 13v2a4 4 0 01-4 4H3"/></svg></div>
+        <span style="font-size:1vw;color:#333">يأتي العملاء مرة واحدة ثم لا يعودون</span>
+      </div>
+      <div class="card" style="display:flex;align-items:center;gap:1vw">
+        <div class="kpi-icon"><svg viewBox="0 0 24 24"><path d="M18 20V10M12 20V4M6 20v-6"/></svg></div>
+        <span style="font-size:1vw;color:#333">الإنفاق لكل زيارة لا ينمو</span>
+      </div>
+      <div class="card" style="display:flex;align-items:center;gap:1vw">
+        <div class="kpi-icon"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M12 12a2 2 0 100-4 2 2 0 000 4z"/></svg></div>
+        <span style="font-size:1vw;color:#333">الإيرادات مرتبطة بعطلات نهاية الأسبوع فقط</span>
+      </div>
+      <div class="card" style="display:flex;align-items:center;gap:1vw">
+        <div class="kpi-icon"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div>
+        <span style="font-size:1vw;color:#333">لا يوجد تدفق منتظم من تقييمات جوجل أو التوصيات</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ شريحة 3 — ما تخطئ فيه برامج الولاء ══════════ -->
+<div class="slide bg-light" id="slide-3">
+  <div class="inner">
+    <div class="headline-sm" style="margin-bottom:.5vw">ما تخطئ فيه معظم برامج الولاء</div>
+    <div class="subline" style="margin-bottom:2.5vw">الولاء التقليدي غالباً ما يكون معاملاتياً جداً لتوليد ولاء حقيقي</div>
+    <div class="two-col" style="height:auto;align-items:stretch">
+      <div class="card-outline" style="padding:2.5vw">
+        <div style="font-size:1.15vw;font-weight:700;color:#333;margin-bottom:1.5vw">الولاء التقليدي</div>
+        <div style="height:1px;background:#eee;margin-bottom:1.5vw"></div>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:1vw">
+          <li style="display:flex;align-items:center;gap:.6vw;font-size:1vw;color:#666"><span style="color:#bbb;font-weight:700">←</span> بطاقات الطوابع والخصومات الفردية</li>
+          <li style="display:flex;align-items:center;gap:.6vw;font-size:1vw;color:#666"><span style="color:#bbb;font-weight:700">←</span> أحادي البعد</li>
+          <li style="display:flex;align-items:center;gap:.6vw;font-size:1vw;color:#666"><span style="color:#bbb;font-weight:700">←</span> لا تطور أو مكانة</li>
+          <li style="display:flex;align-items:center;gap:.6vw;font-size:1vw;color:#666"><span style="color:#bbb;font-weight:700">←</span> لا ارتباط عاطفي بحانتك</li>
+          <li style="display:flex;align-items:center;gap:.6vw;font-size:1vw;color:#666"><span style="color:#bbb;font-weight:700">←</span> يصعب ربطه بنتائج أعمال حقيقية</li>
+        </ul>
+      </div>
+      <div class="card-dark" style="padding:2.5vw">
+        <div style="font-size:1.15vw;font-weight:700;color:#fff;margin-bottom:1.5vw">ولاء Authic</div>
+        <div style="height:1px;background:rgba(255,255,255,.15);margin-bottom:1.5vw"></div>
+        <ul class="check-list">
+          <li>قائم على السلوك</li>
+          <li>مُلعَّب وممتع</li>
+          <li>قابل للقياس</li>
+          <li>مملوك لعلامتك التجارية</li>
+          <li>مبني على الاحتفاظ والتفاعل</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ شريحة 4 — نهج Authic ══════════ -->
+<div class="slide bg-dark" id="slide-4">
+  <div class="inner two-col" style="height:100%">
+    <div style="display:flex;flex-direction:column;gap:1.5vw">
+      <div>
+        <div style="font-size:1vw;color:rgba(255,255,255,.5);margin-bottom:.5vw">▲ Authic</div>
+        <div class="headline" style="color:#fff">نهج Authic</div>
+        <div class="subline-white" style="margin-top:.8vw">منصة تفاعل العملاء والولاء المخصصة لعلامتك التجارية في تطبيقك الخاص</div>
+      </div>
+      <ul class="check-list" style="margin-top:.5vw">
+        <li>تطبيقك الخاص بعلامتك التجارية</li>
+        <li>متصل بالأدوات التي تستخدمها</li>
+        <li>المكافآت والتحديات</li>
+        <li>المستويات والعضويات</li>
+        <li>عناصر الألعاب والتحفيز</li>
+        <li>ميزات لتعزيز التفاعل</li>
+        <li>التحليلات والتقارير</li>
+      </ul>
+    </div>
+    <div style="display:flex;align-items:center;justify-content:center">
+      <img src="assets/4.png" style="max-height:70vh;max-width:100%;object-fit:contain;border-radius:16px;">
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ شريحة 5 — مؤشرات الأداء ══════════ -->
+<div class="slide bg-light" id="slide-5">
+  <div class="inner">
+    <div class="headline-sm" style="margin-bottom:2.5vw">مبني لتحسين مؤشرات الأداء<br>الأكثر أهمية</div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:1.2vw">
+      <div class="kpi-card" style="grid-column:span 1">
+        <div class="kpi-icon"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div>
+        <div class="kpi-label">التقييمات والتفاعل الاجتماعي</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon"><svg viewBox="0 0 24 24"><path d="M17 1l4 4-4 4M3 11V9a4 4 0 014-4h14M7 23l-4-4 4-4M21 13v2a4 4 0 01-4 4H3"/></svg></div>
+        <div class="kpi-label">تكرار الزيارات</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon"><svg viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg></div>
+        <div class="kpi-label">الاحتفاظ بالعملاء</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg></div>
+        <div class="kpi-label">نمو قاعدة العملاء</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M12 12a2 2 0 100-4 2 2 0 000 4z"/></svg></div>
+        <div class="kpi-label">الإنفاق لكل زيارة</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon"><svg viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></div>
+        <div class="kpi-label">الإيرادات التدريجية</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+        <div class="kpi-label">الإشغال في أوقات الذروة المنخفضة</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ شريحة 6 — عنوان القسم: التحديات والمكافآت ══════════ -->
+<div class="slide bg-dark" id="slide-6">
+  <div class="inner two-col" style="height:100%;align-items:stretch">
+    <div style="display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:7vh">
+      <div style="display:flex;align-items:center;gap:.5vw;margin-bottom:1vw">
+        <svg width="1.2vw" height="1.2vw" viewBox="0 0 24 24" fill="#22C55E"><polygon points="12,2 22,20 2,20"/></svg>
+        <span style="font-size:1vw;font-weight:700;color:#fff">Authic</span>
+      </div>
+      <div class="tag" style="align-self:flex-end">ميزات مبنية لتحسين مؤشرات الأداء</div>
+      <div class="headline-lg" style="color:#fff">التحديات<br>والمكافآت</div>
+    </div>
+    <div style="display:flex;align-items:center;justify-content:flex-end;overflow:hidden">
+      <img src="assets/6.png" style="height:100%;width:100%;object-fit:cover;object-position:right center;border-radius:0">
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ شريحة 7 — تفاصيل التحديات ══════════ -->
+<div class="slide bg-light" id="slide-7">
+  <div class="inner full" style="padding-top:3.5vh;gap:1.5vw">
+    <div class="tag" style="align-self:flex-end">ميزات مبنية لتحسين مؤشرات الأداء</div>
+    <div style="display:grid;grid-template-columns:23% 1fr;gap:2.5vw;flex:1;align-items:start">
+
+      <!-- يسار: العنوان -->
+      <div>
+        <div class="headline-sm" style="font-size:2.6vw;line-height:1.15">التحديات</div>
+        <div class="subline" style="font-size:.95vw;margin-top:.8vw">قِد مؤشرات الأداء كالإيرادات والإحالات والزيارات المتكررة بمكافأة تصرفات العملاء</div>
+      </div>
+
+      <!-- يمين: شبكة بطاقات عمودين -->
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.1vw">
+
+        <!-- التفاعل الاجتماعي -->
+        <div class="card" style="padding:1.4vw 1.6vw">
+          <div style="font-size:1vw;font-weight:700;color:#111;margin-bottom:.35vw">التفاعل الاجتماعي</div>
+          <div style="font-size:.82vw;color:#555;line-height:1.5;margin-bottom:.9vw">نمّ جمهورك وعزز حضورك عبر قنوات التواصل الاجتماعي</div>
+          <div style="display:flex;gap:.6vw;align-items:center;flex-direction:row-reverse">
+            <div style="width:2.2vw;height:2.2vw;border-radius:50%;background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285AEB 90%);display:flex;align-items:center;justify-content:center">
+              <svg width="55%" height="55%" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="#fff" stroke="none"/></svg>
+            </div>
+            <div style="width:2.2vw;height:2.2vw;border-radius:50%;background:#000;display:flex;align-items:center;justify-content:center">
+              <svg width="52%" height="52%" viewBox="0 0 24 24" fill="#fff"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.3 6.3 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.79 1.54V6.79a4.85 4.85 0 01-1.02-.1z"/></svg>
+            </div>
+            <div style="width:2.2vw;height:2.2vw;border-radius:50%;background:#1877F2;display:flex;align-items:center;justify-content:center">
+              <svg width="45%" height="45%" viewBox="0 0 24 24" fill="#fff"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+            </div>
+            <div style="width:2.2vw;height:2.2vw;border-radius:50%;background:#0A66C2;display:flex;align-items:center;justify-content:center">
+              <svg width="50%" height="50%" viewBox="0 0 24 24" fill="#fff"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- الإحالات -->
+        <div class="card" style="padding:1.4vw 1.6vw">
+          <div style="font-size:1vw;font-weight:700;color:#111;margin-bottom:.35vw">الإحالات</div>
+          <div style="font-size:.82vw;color:#555;line-height:1.5;margin-bottom:.9vw">وسّع قاعدة عملائك من خلال برامج التوصية الشفهية المنظمة</div>
+          <div style="background:#f0faf4;border-radius:8px;padding:.6vw .8vw;display:flex;align-items:flex-start;gap:.5vw;border:1px solid #d1f0de;flex-direction:row-reverse;text-align:right">
+            <span style="color:#22C55E;font-weight:800;font-size:.9vw;margin-top:.05vw">✓</span>
+            <div>
+              <div style="font-size:.75vw;font-weight:600;color:#111">تمت إحالتك بنجاح!</div>
+              <div style="font-size:.7vw;color:#555;margin-top:.15vw">لقد ربحت ٥٠٠ نقطة عبر إحالتك</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ملاحظات العملاء -->
+        <div class="card" style="padding:1.4vw 1.6vw">
+          <div style="font-size:1vw;font-weight:700;color:#111;margin-bottom:.35vw">ملاحظات العملاء</div>
+          <div style="font-size:.82vw;color:#555;line-height:1.5;margin-bottom:.9vw">افهم عملاءك من خلال الاستطلاعات</div>
+          <div style="background:#f8f8f8;border-radius:8px;padding:.7vw .9vw;text-align:right">
+            <div style="font-size:.75vw;color:#444;margin-bottom:.5vw">كيف تقيّم تجربتك الإجمالية؟</div>
+            <div style="display:flex;gap:.3vw;flex-direction:row-reverse">
+              <span style="font-size:1.3vw;color:#22C55E">★</span>
+              <span style="font-size:1.3vw;color:#22C55E">★</span>
+              <span style="font-size:1.3vw;color:#22C55E">★</span>
+              <span style="font-size:1.3vw;color:#22C55E">★</span>
+              <span style="font-size:1.3vw;color:#ddd">★</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- التقييمات الإلكترونية -->
+        <div class="card" style="padding:1.4vw 1.6vw">
+          <div style="font-size:1vw;font-weight:700;color:#111;margin-bottom:.35vw">التقييمات الإلكترونية</div>
+          <div style="font-size:.82vw;color:#555;line-height:1.5;margin-bottom:.9vw">ابنِ الثقة والمصداقية بتوليد المزيد من تقييمات العملاء</div>
+          <div style="display:flex;gap:.7vw;align-items:center;flex-direction:row-reverse">
+            <div style="display:flex;align-items:center;gap:.35vw;background:#f8f8f8;border-radius:6px;padding:.4vw .7vw">
+              <svg width="1vw" height="1vw" viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+              <span style="font-size:.75vw;font-weight:600;color:#333">Google</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:.35vw;background:#f8f8f8;border-radius:6px;padding:.4vw .7vw">
+              <div style="width:1vw;height:1vw;background:#00AF87;border-radius:2px;display:flex;align-items:center;justify-content:center;font-size:.55vw;font-weight:800;color:#fff">T</div>
+              <span style="font-size:.75vw;font-weight:600;color:#333">Tripadvisor</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- قائم على المعاملات — يمتد عرض كامل -->
+        <div class="card" style="padding:1.4vw 1.6vw;grid-column:span 2;display:grid;grid-template-columns:1fr 1fr;gap:2vw;align-items:center">
+          <div style="text-align:right">
+            <div style="font-size:1vw;font-weight:700;color:#111;margin-bottom:.35vw">قائم على المعاملات</div>
+            <div style="font-size:.82vw;color:#555;line-height:1.5">زِد الإيرادات بتحديات تعتمد على الإنفاق أو الزيارات أو الفعاليات</div>
+          </div>
+          <div style="background:#f8f8f8;border-radius:8px;padding:.7vw 1vw;text-align:right">
+            <div style="font-size:.75vw;font-weight:700;color:#111;margin-bottom:.4vw">تحدي مايو</div>
+            <div style="font-size:.72vw;color:#555;margin-bottom:.6vw">سجّل دخولك ٣ مرات أخرى بحلول ٣١ مايو لتربح ١٠٠ نقطة إضافية</div>
+            <div style="display:flex;gap:.4vw;flex-direction:row-reverse">
+              <div style="width:1.4vw;height:1.4vw;border-radius:50%;background:#22C55E;display:flex;align-items:center;justify-content:center"><svg width="55%" height="55%" viewBox="0 0 24 24" stroke="#fff" stroke-width="3" fill="none"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <div style="width:1.4vw;height:1.4vw;border-radius:50%;background:#22C55E;display:flex;align-items:center;justify-content:center"><svg width="55%" height="55%" viewBox="0 0 24 24" stroke="#fff" stroke-width="3" fill="none"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <div style="width:1.4vw;height:1.4vw;border-radius:50%;background:#e5e7e5"></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ شريحة 8 — المكافآت ══════════ -->
+<div class="slide bg-dark" id="slide-8">
+  <div class="inner two-col" style="height:100%">
+    <div style="display:flex;flex-direction:column;gap:1.5vw">
+      <div class="tag">ميزات مبنية لتحسين مؤشرات الأداء</div>
+      <div class="headline" style="color:#fff">المكافآت في<br>برنامجك</div>
+      <div class="subline-white">شجّع العملاء على استبدال النقاط، محولاً الولاء إلى زيارات متكررة وإيرادات</div>
+      <ul class="arrow-list" style="margin-top:.5vw">
+        <li style="color:rgba(255,255,255,.85)">مشروبات أو طعام مجاني</li>
+        <li style="color:rgba(255,255,255,.85)">امتيازات حصرية وحجز أولوية</li>
+        <li style="color:rgba(255,255,255,.85)">تجارب خلف البار</li>
+        <li style="color:rgba(255,255,255,.85)">الوصول للفعاليات وليالي كبار الشخصيات</li>
+        <li style="color:rgba(255,255,255,.85)">مكافآت مخصصة للحانة</li>
+      </ul>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:1vw">
+      <img src="assets/8.png" style="height:35vh;width:100%;object-fit:cover;border-radius:16px;">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:.8vw">
+        <div style="background:rgba(255,255,255,.07);border-radius:10px;padding:.9vw;border:1px solid rgba(255,255,255,.08)">
+          <div style="font-size:.8vw;color:#22C55E;font-weight:700">⭐ ٦٥٠ نقطة</div>
+          <div style="font-size:.7vw;color:rgba(255,255,255,.6);margin-top:.2vw">كأس بيرة مجانية</div>
+        </div>
+        <div style="background:rgba(255,255,255,.07);border-radius:10px;padding:.9vw;border:1px solid rgba(255,255,255,.08)">
+          <div style="font-size:.8vw;color:#22C55E;font-weight:700">⭐ ٤٠٠ نقطة</div>
+          <div style="font-size:.7vw;color:rgba(255,255,255,.6);margin-top:.2vw">خصم ١٠٪ على فاتورتك</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ شريحة 9 — مكافآت الشركاء ══════════ -->
+<div class="slide bg-light" id="slide-9">
+  <div class="inner two-col" style="height:100%">
+    <div style="display:flex;flex-direction:column;gap:1.5vw">
+      <div class="tag">ميزات مبنية لتحسين مؤشرات الأداء</div>
+      <div class="headline-sm">مكافآت الشركاء</div>
+      <div class="subline">دع الأعضاء يستبدلون النقاط دون المساس بهوامشك أو تكاليفك</div>
+      <ul class="arrow-list" style="margin-top:.5vw">
+        <li>عروض شركاء مختارة مناسبة لجمهورك</li>
+        <li>تقديم قيمة أكبر لأعضائك</li>
+        <li>تقليل تكاليف المكافآت الخاصة بك</li>
+      </ul>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:1vw">
+      <div class="card" style="display:flex;gap:1.2vw;align-items:center">
+        <div style="width:3.5vw;height:3.5vw;background:#f0f4ff;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.4vw;flex-shrink:0">🚕</div>
+        <div>
+          <div style="font-size:.95vw;font-weight:700;color:#111">شريك سيارة الأجرة المحلية</div>
+          <div style="font-size:.8vw;color:#555;margin-top:.2vw">خصم ١٠٪ على رحلتك القادمة</div>
+          <div style="font-size:.7vw;color:#22C55E;margin-top:.2vw">localtaxi.ie</div>
+        </div>
+      </div>
+      <div class="card" style="display:flex;gap:1.2vw;align-items:center">
+        <div style="width:3.5vw;height:3.5vw;background:#fff5f0;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.4vw;flex-shrink:0">🏨</div>
+        <div>
+          <div style="font-size:.95vw;font-weight:700;color:#111">فندق / نزل محلي</div>
+          <div style="font-size:.8vw;color:#555;margin-top:.2vw">خصم ١٥٪ على إقامة نهاية الأسبوع</div>
+          <div style="font-size:.7vw;color:#22C55E;margin-top:.2vw">localhotel.ie</div>
+        </div>
+      </div>
+      <div class="card" style="display:flex;gap:1.2vw;align-items:center">
+        <div style="width:3.5vw;height:3.5vw;background:#f0fff5;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.4vw;flex-shrink:0">🍕</div>
+        <div>
+          <div style="font-size:.95vw;font-weight:700;color:#111">شريك المطعم المحلي</div>
+          <div style="font-size:.8vw;color:#555;margin-top:.2vw">توصيل مجاني على طلبك القادم</div>
+          <div style="font-size:.7vw;color:#22C55E;margin-top:.2vw">localtakeaway.ie</div>
+        </div>
+      </div>
+      <div class="card" style="display:flex;gap:1.2vw;align-items:center">
+        <div style="width:3.5vw;height:3.5vw;background:#fafff0;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.4vw;flex-shrink:0">🎭</div>
+        <div>
+          <div style="font-size:.95vw;font-weight:700;color:#111">فعاليات ومعالم سياحية محلية</div>
+          <div style="font-size:.8vw;color:#555;margin-top:.2vw">خصم ٢٠٪ على الدخول — الإثنين إلى الجمعة</div>
+          <div style="font-size:.7vw;color:#22C55E;margin-top:.2vw">localattractions.ie</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ شريحة 10 — ما الذي ستستفيده (التحديات) ══════════ -->
+<div class="slide bg-light" id="slide-10">
+  <div class="inner two-col" style="height:100%">
+    <div>
+      <div class="tag">ميزات مبنية لتحسين مؤشرات الأداء</div>
+      <div class="headline-sm">ما الذي<br>ستستفيده</div>
+      <div class="subline" style="margin-top:.8vw">المكافآت والتحديات توجه سلوك عملائك لزيادة الزيارات والإنفاق والتفاعل</div>
+    </div>
+    <div class="grid-2" style="align-items:stretch">
+      <div class="card">
+        <div class="stat-num">30%</div>
+        <div class="stat-label">زيارات متكررة أكثر</div>
+        <div class="stat-desc">مكافأة سلوك العملاء تؤدي إلى زيادة بنسبة ٣٠٪ في المتوسط في الزيارات المتكررة.</div>
+      </div>
+      <div class="card">
+        <div class="stat-num">15%</div>
+        <div class="stat-label">عملاء جدد</div>
+        <div class="stat-desc">الإحالات تجلب زوار جدد، إذ ينضم ١٥٪ من الأعضاء عبر الإحالات.</div>
+      </div>
+      <div class="card">
+        <div class="stat-num">+100</div>
+        <div class="stat-label">تقييم إضافي</div>
+        <div class="stat-desc">احصل على أكثر من ١٠٠ تقييم إضافي على جوجل في غضون ٣ أشهر.</div>
+      </div>
+      <div class="card">
+        <div class="stat-num" style="font-size:3.5vw">-40%</div>
+        <div class="stat-label">تكاليف مخفضة</div>
+        <div class="stat-desc">مع مكافآت الشركاء، لا داعي للتنازل عن هامش ربحك الخاص، مما يقلل التكاليف.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ شريحة 11 — عنوان القسم: المستويات والعضويات ══════════ -->
+<div class="slide bg-dark" id="slide-11">
+  <div class="inner two-col" style="height:100%;align-items:stretch">
+    <div style="display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:4vh">
+      <div style="display:flex;align-items:center;gap:.5vw;margin-bottom:2vw">
+        <svg width="1.2vw" height="1.2vw" viewBox="0 0 24 24" fill="#22C55E"><polygon points="12,2 22,20 2,20"/></svg>
+        <span style="font-size:1vw;font-weight:700;color:#fff">Authic</span>
+      </div>
+      <div class="tag" style="align-self:flex-start">ميزات مبنية لتحسين مؤشرات الأداء</div>
+      <div class="headline-lg" style="color:#fff">المستويات<br>والعضويات</div>
+    </div>
+    <div style="display:flex;align-items:center;justify-content:flex-end;overflow:hidden">
+      <img src="assets/11.png" style="height:100%;width:100%;object-fit:cover;object-position:left center;border-radius:0">
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ شريحة 12 — المستويات ══════════ -->
+<div class="slide bg-light" id="slide-12">
+  <div class="inner two-col" style="height:100%">
+    <div>
+      <div class="tag">ميزات مبنية لتحسين مؤشرات الأداء</div>
+      <div class="headline-sm">المستويات</div>
+      <div class="subline">حوّل العملاء المخلصين إلى زبائن دائمين عالي القيمة مع تطور واضح ومكافآت</div>
+      <ul class="arrow-list" style="margin-top:1.5vw">
+        <li>إنشاء مستويات بناءً على مؤشرات الأداء</li>
+        <li>تقديم امتيازات أو فوائد حصرية</li>
+        <li>فتح المكافآت الحصرية للمستويات</li>
+        <li>إضافة مضاعف النقاط</li>
+      </ul>
+    </div>
+    <div style="display:flex;align-items:center;justify-content:center;height:100%;padding:2vh 0">
+      <img src="assets/12.png" style="max-height:88%;max-width:100%;object-fit:contain;border-radius:16px;">
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ شريحة 13 — العضويات المجانية ══════════ -->
+<div class="slide bg-white" id="slide-13">
+  <div class="inner two-col" style="height:100%">
+    <div>
+      <div class="tag">ميزات مبنية لتحسين مؤشرات الأداء</div>
+      <div class="headline-sm">العضويات المجانية</div>
+      <div class="subline">امنح مجموعات مختارة وصولاً فورياً للمكافآت دون الاعتماد على النقاط أو المستويات</div>
+      <ul class="arrow-list" style="margin-top:1.5vw">
+        <li>إنشاء مجموعات مخصصة لكبار الشخصيات أو المحليين أو الموظفين</li>
+        <li>تقديم فوائد حصرية</li>
+        <li>تجاوز متطلبات النقاط والمستويات</li>
+        <li>مكافأة أفضل عملائك بشروطك الخاصة</li>
+      </ul>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:1.5vw">
+      <div class="member-card" style="max-width:22vw">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start">
+          <div>
+            <div style="font-size:1.2vw;font-weight:700;opacity:.9;color:#fff">فاطمة العمري</div>
+            <div style="font-size:.9vw;opacity:.6;margin-top:.2vw;color:#fff">نادي VIP المريح</div>
+          </div>
+          <div style="font-size:.7vw;color:rgba(255,255,255,.4);text-align:left">عضو منذ<br>٣ نوفمبر ٢٠٢٤</div>
+        </div>
+        <div style="height:1px;background:rgba(255,255,255,.1);margin:1vw 0"></div>
+        <div style="font-size:.7vw;color:rgba(255,255,255,.4)">وصول VIP</div>
+      </div>
+      <div class="card" style="max-width:22vw;text-align:center;padding:2vw">
+        <div style="font-size:1.1vw;font-weight:700;color:#111;margin-bottom:.4vw">مرحباً بك في نادي VIP المريح</div>
+        <div style="font-size:.85vw;color:#666;margin-bottom:1.2vw">عضويتك نشطة وجاهزة للاستمتاع بها!</div>
+        <button style="background:#0A2218;color:#fff;border:none;padding:.7vw 2vw;border-radius:8px;font-size:.85vw;font-weight:700;cursor:pointer;width:100%;font-family:'Cairo',sans-serif">عرض المزايا</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ شريحة 14 — العضويات المدفوعة ══════════ -->
+<div class="slide bg-white" id="slide-14">
+  <div class="inner two-col" style="height:100%">
+    <div>
+      <div class="tag">ميزات مبنية لتحسين مؤشرات الأداء</div>
+      <div class="headline-sm">العضويات المدفوعة</div>
+      <div class="subline">حوّل عملاءك الأكثر ولاءً إلى إيرادات متكررة</div>
+      <ul class="arrow-list" style="margin-top:1.5vw">
+        <li>إنشاء خطط شهرية أو سنوية مرنة</li>
+        <li>تقديم فوائد ومكافآت ووصول حصري للفعاليات</li>
+        <li>مُدار بالكامل داخل تطبيقك</li>
+        <li>المدفوعات تُعالج عبر Stripe</li>
+      </ul>
+    </div>
+    <div class="grid-3" style="align-items:stretch">
+      <div class="price-card">
+        <div class="price-name">مبتدئ</div>
+        <div class="price-tag">€9.99<span>/شهر</span></div>
+        <div style="height:1px;background:#eee;margin:.8vw 0"></div>
+        <div style="display:flex;flex-direction:column;gap:.5vw;flex:1">
+          <div class="price-feature">كأس بيرة مجانية شهرياً</div>
+          <div class="price-feature">خصم ١٠٪ على الطعام الإثنين-الخميس</div>
+          <div class="price-feature">جولة عيد الميلاد مجانية</div>
+        </div>
+        <button class="price-btn" style="background:#0A2218;font-family:'Cairo',sans-serif">اشترك</button>
+      </div>
+      <div class="price-card featured">
+        <div class="price-name">بلس</div>
+        <div class="price-tag" style="color:#22C55E">€19.99<span style="color:rgba(255,255,255,.5)">/شهر</span></div>
+        <div style="height:1px;background:rgba(255,255,255,.15);margin:.8vw 0"></div>
+        <div style="display:flex;flex-direction:column;gap:.5vw;flex:1">
+          <div class="price-feature">مشروبان مجانيان شهرياً</div>
+          <div class="price-feature">حجز طاولة ذو أولوية</div>
+          <div class="price-feature">طاولة VIP ليلة المسابقة</div>
+          <div class="price-feature">خصم ١٥٪ على الطعام طوال الأسبوع</div>
+        </div>
+        <button class="price-btn" style="font-family:'Cairo',sans-serif">اشترك</button>
+      </div>
+      <div class="price-card">
+        <div class="price-name">بريميوم</div>
+        <div class="price-tag">€34.99<span>/شهر</span></div>
+        <div style="height:1px;background:#eee;margin:.8vw 0"></div>
+        <div style="display:flex;flex-direction:column;gap:.5vw;flex:1">
+          <div class="price-feature">٤ مشروبات مجانية شهرياً</div>
+          <div class="price-feature">طاولة محجوزة مضمونة في الويكند</div>
+          <div class="price-feature">وصول للفعاليات الحصرية</div>
+          <div class="price-feature">جلسة تذوق ربع سنوية</div>
+        </div>
+        <button class="price-btn" style="background:#0A2218;font-family:'Cairo',sans-serif">اشترك</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ شريحة 15 — ما الذي ستستفيده (المستويات) ══════════ -->
+<div class="slide bg-light" id="slide-15">
+  <div class="inner two-col" style="height:100%">
+    <div>
+      <div class="tag">الميزات: المستويات والعضويات</div>
+      <div class="headline-sm">ما الذي<br>ستستفيده</div>
+      <div class="subline" style="margin-top:.8vw">استخدم المستويات والعضويات لمكافأة الولاء وزيادة التفاعل وبناء علاقات دائمة مع العملاء</div>
+    </div>
+    <div class="grid-2" style="align-items:stretch">
+      <div class="card" style="display:flex;flex-direction:column;gap:.8vw">
+        <div style="font-size:2vw">❤️</div>
+        <div style="font-size:1vw;font-weight:700;color:#111">خلق ولاء طويل الأمد</div>
+        <div style="font-size:.85vw;color:#666;line-height:1.7">احتفظ بعودة العملاء من خلال مكافأة الاتساق وإعطائهم هدفاً يسعون إليه.</div>
+      </div>
+      <div class="card" style="display:flex;flex-direction:column;gap:.8vw">
+        <div style="font-size:2vw">👥</div>
+        <div style="font-size:1vw;font-weight:700;color:#111">جذب المجموعات الرئيسية والاحتفاظ بها</div>
+        <div style="font-size:.85vw;color:#666;line-height:1.7">أنشئ وصولاً حصرياً لكبار الشخصيات والموظفين والشركاء والمجتمعات المحلية.</div>
+      </div>
+      <div class="card" style="display:flex;flex-direction:column;gap:.8vw">
+        <div style="font-size:2vw">⬆️</div>
+        <div style="font-size:1vw;font-weight:700;color:#111">البيع الإضافي بقيمة حقيقية</div>
+        <div style="font-size:.85vw;color:#666;line-height:1.7">قدّم عضويات يريدها العملاء فعلاً، مما يجعل الترقيات خطوة طبيعية.</div>
+      </div>
+      <div class="card" style="display:flex;flex-direction:column;gap:.8vw">
+        <div style="font-size:2vw">💶</div>
+        <div style="font-size:1vw;font-weight:700;color:#111">توليد إيرادات متكررة</div>
+        <div style="font-size:.85vw;color:#666;line-height:1.7">حوّل الولاء إلى دخل شهري متوقع من خلال العضويات المدفوعة.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ شريحة 16 — عنوان القسم: التحفيز والتفاعل ══════════ -->
+<div class="slide bg-dark" id="slide-16">
+  <div class="inner two-col" style="height:100%;align-items:stretch">
+    <div style="display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:7vh">
+      <div style="display:flex;align-items:center;gap:.5vw;margin-bottom:1vw">
+        <svg width="1.2vw" height="1.2vw" viewBox="0 0 24 24" fill="#22C55E"><polygon points="12,2 22,20 2,20"/></svg>
+        <span style="font-size:1vw;font-weight:700;color:#fff">Authic</span>
+      </div>
+      <div class="headline-lg" style="color:#fff">المزيد من ميزات<br>التحفيز والتفاعل</div>
+    </div>
+    <div style="display:flex;align-items:center;justify-content:flex-end;overflow:hidden">
+      <img src="assets/16.png" style="height:100%;width:100%;object-fit:cover;object-position:right center;border-radius:0">
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ شريحة 17 — النظام البيئي ══════════ -->
+<div class="slide bg-white" id="slide-19">
+  <div class="inner">
+    <div class="headline-sm" style="text-align:center;margin-bottom:3vw">النظام البيئي لـ Authic</div>
+    <div class="eco-wrap">
+      <div class="eco-col" style="text-align:right">
+        <div class="eco-col-label">المدخلات</div>
+        <div class="eco-item">الحجوزات</div>
+        <div class="eco-item">المدفوعات الداخلية</div>
+        <div class="eco-item">تسجيلات الحضور</div>
+        <div class="eco-item">التحديات الإلكترونية</div>
+        <div class="eco-item">المشتريات الإلكترونية</div>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:1vw">
+        <div class="eco-hub">
+          <div style="font-size:.75vw;color:rgba(255,255,255,.4);margin-bottom:.4vw">Widget &nbsp; SDK</div>
+          <div style="display:flex;align-items:center;gap:.4vw;justify-content:center;margin:.4vw 0">
+            <svg width="1.2vw" height="1.2vw" viewBox="0 0 24 24" fill="#22C55E"><polygon points="12,2 22,20 2,20"/></svg>
+            <span style="font-size:1.1vw;font-weight:700;color:#fff">Authic</span>
+          </div>
+          <div style="font-size:.75vw;color:rgba(255,255,255,.4);margin-top:.4vw">API</div>
+        </div>
+        <div style="display:flex;gap:1.5vw">
+          <div style="background:#f4f6f4;border-radius:10px;padding:.7vw 1.2vw;text-align:center">
+            <div style="font-size:.65vw;color:#22C55E;font-weight:700;margin-bottom:.3vw">مخرجات</div>
+            <div style="font-size:.85vw;color:#333">💻 سطح المكتب</div>
+          </div>
+          <div style="background:#f4f6f4;border-radius:10px;padding:.7vw 1.2vw;text-align:center">
+            <div style="font-size:.65vw;color:#22C55E;font-weight:700;margin-bottom:.3vw">مخرجات</div>
+            <div style="font-size:.85vw;color:#333">📱 الجوال</div>
+          </div>
+        </div>
+      </div>
+      <div class="eco-col">
+        <div class="eco-col-label">المخرجات</div>
+        <div class="eco-out-item"><div class="eco-dot"></div>العملاء</div>
+        <div class="eco-out-item"><div class="eco-dot"></div>التفاعل الاجتماعي</div>
+        <div class="eco-out-item"><div class="eco-dot"></div>التقييمات</div>
+        <div class="eco-out-item"><div class="eco-dot"></div>الإحالات</div>
+        <div class="eco-out-item"><div class="eco-dot"></div>تحليلات العملاء</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ شريحة 20 — عنوان القسم: البيانات ══════════ -->
+<div class="slide bg-dark" id="slide-20">
+  <div class="inner two-col" style="height:100%;align-items:stretch">
+    <div style="display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:7vh">
+      <div style="display:flex;align-items:center;gap:.5vw;margin-bottom:1vw">
+        <svg width="1.2vw" height="1.2vw" viewBox="0 0 24 24" fill="#22C55E"><polygon points="12,2 22,20 2,20"/></svg>
+        <span style="font-size:1vw;font-weight:700;color:#fff">Authic</span>
+      </div>
+      <div class="headline-lg" style="color:#fff">البيانات<br>والتحسين</div>
+    </div>
+    <div style="display:flex;align-items:center;justify-content:flex-end;overflow:hidden">
+      <img src="assets/20.png" style="height:100%;width:100%;object-fit:cover;object-position:right center;border-radius:0">
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ شريحة 21 — رؤية العملاء ══════════ -->
+<div class="slide bg-dark" id="slide-21">
+  <div class="inner two-col" style="height:100%">
+    <div style="display:flex;flex-direction:column;gap:1.5vw">
+      <div class="tag">البيانات والتحسين</div>
+      <div class="headline-sm" style="color:#fff">ليس مجرد ولاء — بل<br>رؤية حقيقية للعملاء</div>
+      <div class="subline-white">افهم ما يدفع التفاعل والإيرادات، وحسّن برنامج الولاء الخاص بك باستمرار بناءً على بيانات حقيقية</div>
+      <ul class="arrow-list" style="margin-top:.5vw">
+        <li style="color:rgba(255,255,255,.85)">الأعضاء النشطون</li>
+        <li style="color:rgba(255,255,255,.85)">استبدالات المكافآت</li>
+        <li style="color:rgba(255,255,255,.85)">المشاركة في التحديات</li>
+        <li style="color:rgba(255,255,255,.85)">تطور المستويات</li>
+        <li style="color:rgba(255,255,255,.85)">إقبال العضوية</li>
+        <li style="color:rgba(255,255,255,.85)">السلوك عبر الزمن</li>
+      </ul>
+    </div>
+    <div style="display:flex;align-items:center;justify-content:center">
+      <img src="assets/21.png" style="max-height:75vh;max-width:100%;object-fit:contain;border-radius:16px;">
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ شريحة 22 — دراسات الحالة ══════════ -->
+<div class="slide bg-white" id="slide-22">
+  <div class="inner full">
+    <div class="headline-sm" style="margin-bottom:2vw">نتائج حقيقية من أعمال حقيقية</div>
+    <div class="grid-3" style="align-items:stretch;flex:1">
+      <div class="case-card">
+        <div style="height:15vh;background:linear-gradient(135deg,#2c1a0e,#5c3a1e);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5vw">
+          <div style="font-size:1.5vw">🍺</div>
+          <div style="font-size:.7vw;color:rgba(255,255,255,.5)">أضف صورة الحانة هنا</div>
+        </div>
+        <div class="case-body">
+          <div class="case-name">اسم حانتك هنا</div>
+          <div class="case-desc">حانة آيرلندية في [مدينتك] — استبدل هذا بأول عميل حانة حقيقي لديك</div>
+          <div style="margin-top:.6vw"><div class="case-stat-num">+30%</div><div class="case-stat-label">زيارات متكررة</div></div>
+          <div style="margin-top:.6vw"><div class="case-stat-num">100+</div><div class="case-stat-label">تقييم جديد على جوجل</div></div>
+        </div>
+      </div>
+      <div class="case-card">
+        <div style="height:15vh;background:linear-gradient(135deg,#1a1a2e,#2d2d5a);display:flex;align-items:center;justify-content:center;font-size:1.6vw;font-weight:800;color:#fff">De Troubadour</div>
+        <div class="case-body">
+          <div class="case-name">دو تروبادور</div>
+          <div class="case-desc">مقهى راقٍ يجمع بين المطعم والبار والتراس في هاردنبرغ، هولندا.</div>
+          <div style="font-size:.8vw;color:#888;margin-bottom:.8vw">خلال ٦ أشهر من استخدام Authic:</div>
+          <div style="margin-top:.6vw"><div class="case-stat-num">1,639%</div><div class="case-stat-label">أعضاء جدد</div></div>
+          <div style="margin-top:.6vw"><div class="case-stat-num">100+</div><div class="case-stat-label">تقييم جديد على جوجل</div></div>
+        </div>
+      </div>
+      <div class="case-card">
+        <div style="height:15vh;background:linear-gradient(135deg,#1a0a1a,#3d1a3d);display:flex;align-items:center;justify-content:center;font-size:1.6vw;font-weight:800;color:#fff">DNA Beauty</div>
+        <div class="case-body">
+          <div class="case-name">DNA Beauty</div>
+          <div class="case-desc">مجموعة صالونات فاخرة تمتلك أربعة مواقع في هولندا.</div>
+          <div style="font-size:.8vw;color:#888;margin-bottom:.8vw">خلال ٥ أشهر من استخدام Authic:</div>
+          <div style="margin-top:.6vw"><div class="case-stat-num">83%</div><div class="case-stat-label">زيارات متكررة بين الأعضاء</div></div>
+          <div style="margin-top:.6vw"><div class="case-stat-num">2,511</div><div class="case-stat-label">عضو جديد</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ شريحة 23 — شهادات العملاء ══════════ -->
+<div class="slide bg-white" id="slide-23">
+  <div class="inner full">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:2vw">
+      <div class="headline-sm">اسمع من عملائنا</div>
+      <a href="#" style="font-size:.85vw;color:#22C55E;text-decoration:none;font-weight:700">اقرأ جميع التقييمات على Trustpilot ↗</a>
+    </div>
+    <div class="grid-2x3" style="flex:1;align-items:stretch">
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <div class="testi-text">"لقد كنت أستخدم Authic لعملي وأنا سعيد جداً حتى الآن. التطبيق سهل الاستخدام ومدروس جيداً، وقد ساعدني فعلاً في تنمية أعمالي."</div>
+        <div><div class="testi-name">أنجيلا توث</div><div class="testi-role">Toth Nails، بلغاريا</div></div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <div class="testi-text">"يتناسب التطبيق تماماً مع ما كنا نبحث عنه: تفاعل أعضاء أقوى وولاء أفضل ونظرة عامة واضحة دون تعقيد الأمور."</div>
+        <div><div class="testi-name">مارتيين فان دير بلاس</div><div class="testi-role">The Caya Padel</div></div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <div class="testi-text">"الدعم الفوري والتحديثات المستمرة تجعل Authic الخيار الأمثل إذا كنت تبحث عن برنامج مكافآت متطور لعملك."</div>
+        <div><div class="testi-name">أيدن رودس</div><div class="testi-role">Smashton Padel</div></div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <div class="testi-text">"منذ أن بدأنا العمل مع Authic، لاحظنا عودة العملاء بشكل متزايد. يجد العملاء التطبيق سهل الاستخدام والمظهر رائع."</div>
+        <div><div class="testi-name">فابيو سانتاروسا</div><div class="testi-role">Racket City، إيطاليا</div></div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <div class="testi-text">"مضى ما يقارب عاماً على إطلاق تطبيقنا ونحن راضون جداً. فريق Authic دائماً متاح ويستجيب بسرعة ومنفتح على الأفكار الجديدة."</div>
+        <div><div class="testi-name">أولي درايير</div><div class="testi-role">Padel X</div></div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <div class="testi-text">"كان فريقهم محترفاً للغاية ومتجاوباً ومتمكناً. لقد قدموا بالضبط ما احتجناه — تطبيقاً أنيقاً وموثوقاً ومخصصاً بالكامل."</div>
+        <div><div class="testi-name">توم ديفيس</div><div class="testi-role">FitLab</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ شريحة 24 — الحانات الآيرلندية ══════════ -->
+<div class="slide bg-white" id="slide-24">
+  <div class="inner two-col" style="height:100%">
+    <div style="display:flex;flex-direction:column;gap:1.5vw">
+      <div class="tag">الحانات الآيرلندية والبارات</div>
+      <div class="headline-sm" style="font-size:2.6vw">املأ لياليك الهادئة،<br>نمّ زبائنك الدائمين،<br>وحوّل الزوار إلى ولاء</div>
+      <ul class="arrow-list" style="margin-top:.5vw">
+        <li>المزيد من تقييمات جوجل والتفاعل الاجتماعي</li>
+        <li>زيادة الإنفاق في أيام الأسبوع وأوقات الذروة المنخفضة</li>
+        <li>بناء مجتمع حول حانتك</li>
+      </ul>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1.2vw;margin-top:1vw">
+        <div style="background:#f4f6f4;border-radius:12px;padding:1.2vw;text-align:center">
+          <div style="font-size:2.2vw;font-weight:800;color:#22C55E;line-height:1">+30%</div>
+          <div style="font-size:.75vw;color:#555;margin-top:.4vw">زيارات متكررة أكثر</div>
+        </div>
+        <div style="background:#f4f6f4;border-radius:12px;padding:1.2vw;text-align:center">
+          <div style="font-size:2.2vw;font-weight:800;color:#22C55E;line-height:1">15%</div>
+          <div style="font-size:.75vw;color:#555;margin-top:.4vw">أعضاء عبر الإحالات</div>
+        </div>
+        <div style="background:#f4f6f4;border-radius:12px;padding:1.2vw;text-align:center">
+          <div style="font-size:2.2vw;font-weight:800;color:#22C55E;line-height:1">+25%</div>
+          <div style="font-size:.75vw;color:#555;margin-top:.4vw">زيادة في إيرادات أيام الأسبوع</div>
+        </div>
+      </div>
+    </div>
+    <div class="img-placeholder" style="height:70vh">
+      <div style="font-size:2.5vw">🍻</div>
+      <div style="font-weight:600;color:rgba(255,255,255,.7)">أضف صورة الحانة هنا</div>
+      <div style="font-size:.75vw;text-align:center">Unsplash: "irish pub atmosphere interior"</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ شريحة 25 — الختام ══════════ -->
+<div class="slide bg-white" id="slide-25">
+  <div class="inner" style="align-items:center;text-align:center;gap:2vw">
+    <div style="display:flex;align-items:center;gap:.5vw;justify-content:center">
+      <svg width="1.8vw" height="1.8vw" viewBox="0 0 24 24" fill="#111"><polygon points="12,2 22,20 2,20"/></svg>
+      <span style="font-size:1.4vw;font-weight:700;color:#111">Authic</span>
+    </div>
+    <div style="max-width:80%">
+      <div class="headline-xl">الولاء لا ينبغي أن يبدو كتكلفة —<br><span style="color:#22C55E">بل يجب أن يكون محرّكاً للنمو</span></div>
+    </div>
+    <div style="font-size:1.15vw;color:#666;max-width:55%;line-height:1.9">
+      تمنح Authic الحانات الأدوات اللازمة لتحويل الزبائن الدائمين إلى سفراء مخلصين — في تطبيق مخصص بعلامتهم التجارية يريد عملاؤهم فعلاً استخدامه.
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ التنقل ══════════ -->
+<div id="nav">
+  <button onclick="changeSlide(-1)">&#8592;</button>
+  <span id="slide-counter">١ / ٢٥</span>
+  <button onclick="changeSlide(1)">&#8594;</button>
+</div>
+
+<script>
+  let current = 0;
+  const slides = document.querySelectorAll('.slide');
+  const counter = document.getElementById('slide-counter');
+  const arabicNums = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+
+  function toArabicNum(n) {
+    return String(n).split('').map(d => arabicNums[+d] || d).join('');
+  }
+
+  function showSlide(n) {
+    slides[current].classList.remove('active');
+    current = (n + slides.length) % slides.length;
+    slides[current].classList.add('active');
+    counter.textContent = toArabicNum(current + 1) + ' / ' + toArabicNum(slides.length);
+  }
+
+  function changeSlide(dir) { showSlide(current + dir); }
+
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') changeSlide(1);
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') changeSlide(-1);
+  });
+</script>
+</body>
+</html>
