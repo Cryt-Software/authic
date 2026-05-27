@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Authic — Pitch Deck Library</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: #0A2218;
+    color: #fff;
+    min-height: 100vh;
+    padding: 0 0 6vh;
+  }
+
+  /* ── Header ── */
+  header {
+    padding: 4vh 6vw 3vh;
+    border-bottom: 1px solid rgba(255,255,255,.08);
+    display: flex;
+    align-items: center;
+    gap: .7vw;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: .55rem;
+    text-decoration: none;
+  }
+  .logo svg { flex-shrink: 0; }
+  .logo-name {
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: #fff;
+    letter-spacing: -.01em;
+  }
+  .header-divider {
+    width: 1px;
+    height: 1.4rem;
+    background: rgba(255,255,255,.2);
+    margin: 0 .8rem;
+  }
+  .header-subtitle {
+    font-size: .9rem;
+    color: rgba(255,255,255,.45);
+    font-weight: 500;
+  }
+
+  /* ── Hero text ── */
+  .hero {
+    padding: 5vh 6vw 4vh;
+  }
+  .hero-label {
+    display: inline-block;
+    background: rgba(34,197,94,.15);
+    color: #22C55E;
+    font-size: .75rem;
+    font-weight: 700;
+    padding: .3rem .85rem;
+    border-radius: 100px;
+    letter-spacing: .04em;
+    margin-bottom: 1.2rem;
+    border: 1px solid rgba(34,197,94,.25);
+  }
+  .hero h1 {
+    font-size: clamp(1.8rem, 3.5vw, 3rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -.03em;
+    margin-bottom: .9rem;
+  }
+  .hero h1 span { color: #22C55E; }
+  .hero p {
+    font-size: 1rem;
+    color: rgba(255,255,255,.55);
+    line-height: 1.65;
+    max-width: 520px;
+  }
+
+  /* ── Grid ── */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+    gap: 1.4rem;
+    padding: 0 6vw;
+  }
+
+  /* ── Card ── */
+  .card {
+    background: rgba(255,255,255,.04);
+    border: 1px solid rgba(255,255,255,.09);
+    border-radius: 18px;
+    padding: 2rem 2rem 1.6rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+    transition: border-color .2s, background .2s, transform .18s;
+    text-decoration: none;
+    color: inherit;
+    position: relative;
+    overflow: hidden;
+  }
+  .card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 0% 0%, rgba(34,197,94,.07) 0%, transparent 65%);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity .25s;
+  }
+  .card:hover {
+    border-color: rgba(34,197,94,.4);
+    background: rgba(255,255,255,.07);
+    transform: translateY(-2px);
+  }
+  .card:hover::before { opacity: 1; }
+
+  /* card top row */
+  .card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .card-icon {
+    width: 2.8rem;
+    height: 2.8rem;
+    border-radius: 12px;
+    background: rgba(34,197,94,.12);
+    border: 1px solid rgba(34,197,94,.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+  }
+  .card-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .4rem;
+    justify-content: flex-end;
+  }
+  .badge {
+    font-size: .68rem;
+    font-weight: 600;
+    padding: .22rem .6rem;
+    border-radius: 100px;
+    letter-spacing: .02em;
+  }
+  .badge-green  { background: rgba(34,197,94,.15);  color: #22C55E;  border: 1px solid rgba(34,197,94,.25); }
+  .badge-white  { background: rgba(255,255,255,.08); color: rgba(255,255,255,.7); border: 1px solid rgba(255,255,255,.12); }
+  .badge-amber  { background: rgba(251,191,36,.12);  color: #FBBF24;  border: 1px solid rgba(251,191,36,.22); }
+  .badge-blue   { background: rgba(96,165,250,.12);  color: #93C5FD;  border: 1px solid rgba(96,165,250,.22); }
+  .badge-red    { background: rgba(248,113,113,.12); color: #FCA5A5;  border: 1px solid rgba(248,113,113,.22); }
+
+  /* card body */
+  .card-title {
+    font-size: 1.1rem;
+    font-weight: 800;
+    letter-spacing: -.02em;
+    line-height: 1.2;
+  }
+  .card-desc {
+    font-size: .85rem;
+    color: rgba(255,255,255,.5);
+    line-height: 1.6;
+    flex: 1;
+  }
+
+  /* card footer */
+  .card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255,255,255,.07);
+  }
+  .slide-count {
+    font-size: .78rem;
+    color: rgba(255,255,255,.35);
+    font-weight: 500;
+  }
+  .slide-count strong {
+    color: rgba(255,255,255,.6);
+    font-weight: 700;
+  }
+  .open-btn {
+    display: flex;
+    align-items: center;
+    gap: .35rem;
+    font-size: .82rem;
+    font-weight: 700;
+    color: #22C55E;
+    letter-spacing: -.01em;
+  }
+  .open-btn svg {
+    transition: transform .18s;
+  }
+  .card:hover .open-btn svg {
+    transform: translateX(3px);
+  }
+
+  /* ── Section separator ── */
+  .section-label {
+    padding: 3.5vh 6vw .8rem;
+    font-size: .72rem;
+    font-weight: 700;
+    color: rgba(255,255,255,.3);
+    letter-spacing: .1em;
+    text-transform: uppercase;
+  }
+
+  /* ── Footer ── */
+  footer {
+    margin-top: 6vh;
+    padding: 2.5vh 6vw 0;
+    border-top: 1px solid rgba(255,255,255,.06);
+    font-size: .78rem;
+    color: rgba(255,255,255,.25);
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+  }
+  footer a { color: rgba(255,255,255,.35); text-decoration: none; }
+  footer a:hover { color: #22C55E; }
+</style>
+</head>
+<body>
+
+<!-- ── Header ── -->
+<header>
+  <a href="index.html" class="logo">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="#22C55E"><polygon points="12,2 22,20 2,20"/></svg>
+    <span class="logo-name">Authic</span>
+  </a>
+  <div class="header-divider"></div>
+  <span class="header-subtitle">Pitch Deck Library</span>
+</header>
+
+<!-- ── Hero ── -->
+<div class="hero">
+  <div class="hero-label">INTERNAL USE</div>
+  <h1>All <span>pitch decks</span><br>in one place</h1>
+  <p>Every version of the Authic pitch deck — full, short, localised, and custom-branded — ready to open and present.</p>
+</div>
+
+<!-- ── Full Decks ── -->
+<div class="section-label">Full Decks — 23 slides</div>
+<div class="grid">
+
+  <!-- English Full -->
+  <a href="deck.html" class="card">
+    <div class="card-top">
+      <div class="card-icon">🇮🇪</div>
+      <div class="card-badges">
+        <span class="badge badge-green">English</span>
+        <span class="badge badge-white">Full deck</span>
+      </div>
+    </div>
+    <div class="card-title">Irish Pubs Pitch Deck</div>
+    <div class="card-desc">The complete English-language deck covering the full Authic product story: problem, approach, challenges, rewards, tiers, memberships, gamification, data insights, case studies, and pricing.</div>
+    <div class="card-footer">
+      <span class="slide-count"><strong>23</strong> slides</span>
+      <span class="open-btn">Open deck <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </div>
+  </a>
+
+  <!-- Arabic Full -->
+  <a href="deck-ar.html" class="card">
+    <div class="card-top">
+      <div class="card-icon">🇦🇪</div>
+      <div class="card-badges">
+        <span class="badge badge-amber">عربي</span>
+        <span class="badge badge-white">Full deck</span>
+        <span class="badge badge-red">RTL</span>
+      </div>
+    </div>
+    <div class="card-title">عرض تقديمي للحانات الآيرلندية</div>
+    <div class="card-desc">Full Arabic translation of the complete deck with right-to-left layout, Cairo typeface, and Arabic-numeral formatting throughout. Ideal for Middle East & North Africa audiences.</div>
+    <div class="card-footer">
+      <span class="slide-count"><strong>23</strong> slides</span>
+      <span class="open-btn">Open deck <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </div>
+  </a>
+
+</div>
+
+<!-- ── Short Decks ── -->
+<div class="section-label">Short Decks — 10 slides</div>
+<div class="grid">
+
+  <!-- English Short -->
+  <a href="deck-short.html" class="card">
+    <div class="card-top">
+      <div class="card-icon">⚡</div>
+      <div class="card-badges">
+        <span class="badge badge-green">English</span>
+        <span class="badge badge-white">Short deck</span>
+      </div>
+    </div>
+    <div class="card-title">Irish Pubs Pitch — Short</div>
+    <div class="card-desc">A tightly edited 10-slide version covering only the essential story: problem, Authic approach, challenges, rewards, paid memberships, customer insight, case studies, vertical fit, and a closing statement. Best for cold outreach or a 10-minute meeting.</div>
+    <div class="card-footer">
+      <span class="slide-count"><strong>10</strong> slides</span>
+      <span class="open-btn">Open deck <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </div>
+  </a>
+
+  <!-- Chinese Short -->
+  <a href="deck-short-zh.html" class="card">
+    <div class="card-top">
+      <div class="card-icon">🇨🇳</div>
+      <div class="card-badges">
+        <span class="badge badge-blue">中文</span>
+        <span class="badge badge-white">Short deck</span>
+      </div>
+    </div>
+    <div class="card-title">爱尔兰酒吧招募方案（精简版）</div>
+    <div class="card-desc">Simplified Chinese translation of the short deck using Noto Sans SC typeface. Covers all 10 key slides — problem, approach, challenges, rewards, paid memberships, customer insight, case studies, vertical fit, and closing. Ideal for Chinese-speaking prospects.</div>
+    <div class="card-footer">
+      <span class="slide-count"><strong>10</strong> slides</span>
+      <span class="open-btn">Open deck <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </div>
+  </a>
+
+</div>
+
+<!-- ── Custom Branded ── -->
+<div class="section-label">Custom Branded Decks</div>
+<div class="grid">
+
+  <!-- Turk's Head -->
+  <a href="deck-turkshead.html" class="card">
+    <div class="card-top">
+      <div class="card-icon">🍻</div>
+      <div class="card-badges">
+        <span class="badge badge-green">English</span>
+        <span class="badge badge-amber">Custom branded</span>
+      </div>
+    </div>
+    <div class="card-title">The Turk's Head — Bespoke Deck</div>
+    <div class="card-desc">A custom-branded version of the short deck tailored specifically for The Turk's Head. Features pub-specific branding, copy, and imagery. Use this when presenting directly to The Turk's Head team.</div>
+    <div class="card-footer">
+      <span class="slide-count"><strong>10</strong> slides</span>
+      <span class="open-btn">Open deck <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </div>
+  </a>
+
+</div>
+
+<!-- ── Footer ── -->
+<footer>
+  <svg width="13" height="13" viewBox="0 0 24 24" fill="#22C55E"><polygon points="12,2 22,20 2,20"/></svg>
+  Authic &nbsp;·&nbsp; <a href="https://www.authic.io" target="_blank">www.authic.io</a>
+</footer>
+
+</body>
+</html>
